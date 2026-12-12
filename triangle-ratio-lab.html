@@ -1,0 +1,523 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Triangle Ratio Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: title and language switch on one row, then the drawing on the left and one control card on the right
+   (sliders, side lengths, ratios), then the table. Each side keeps one colour everywhere. */
+:root {
+  --bg: #f3f5f1;
+  --surface: #fcfdfb;
+  --fg: #16202b;
+  --muted: #5c6874;
+  --line: #d5dbd3;
+  --grid: #e3e9e4;
+  --grid2: #c9d4cc;
+  --opp: #c2410c;
+  --adj: #0e7490;
+  --hyp: #6d28d9;
+  --theta: #a16207;
+  --accent: #16202b;
+  --accent-fg: #ffffff;
+  --good: #166534;
+  --good-bg: #dcfce7;
+  --display: "Bricolage Grotesque", "Noto Sans Sinhala", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", "Noto Sans Sinhala", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1620; --surface: #142030; --fg: #e8eef4; --muted: #93a3b3; --line: #27384a;
+    --grid: #1b2c3e; --grid2: #2b4560; --opp: #fb923c; --adj: #22d3ee; --hyp: #a78bfa; --theta: #facc15;
+    --accent: #e8eef4; --accent-fg: #0e1620; --good: #86efac; --good-bg: #123524;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1620; --surface: #142030; --fg: #e8eef4; --muted: #93a3b3; --line: #27384a;
+  --grid: #1b2c3e; --grid2: #2b4560; --opp: #fb923c; --adj: #22d3ee; --hyp: #a78bfa; --theta: #facc15;
+  --accent: #e8eef4; --accent-fg: #0e1620; --good: #86efac; --good-bg: #123524;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: space-between; align-items: flex-start; }
+.top > div:first-child { min-width: 0; flex: 1 1 320px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 36px); line-height: 1.1; margin: 0 0 4px; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { margin: 0; color: var(--muted); font-size: 16px; }
+
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); flex: none; }
+.lang button { border: 0; border-radius: 0; padding: 7px 16px; font-weight: 600; color: var(--muted); background: transparent; }
+.lang button + button { border-left: 1px solid var(--line); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.lang button:not([aria-pressed="true"]):hover { background: var(--bg); color: var(--fg); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.stage { padding: 8px 8px 6px; gap: 4px; }
+canvas { display: block; width: 100%; aspect-ratio: 28 / 24.5; border-radius: 6px; }
+.caption { margin: 0; font-size: 12.5px; color: var(--muted); padding-inline: 6px; }
+
+h2 { font-family: var(--display); font-size: 16px; margin: 0 0 8px; line-height: 1.3; font-weight: 600; }
+.sec { display: flex; flex-direction: column; gap: 4px; }
+.sec + .sec { border-top: 1px solid var(--line); padding-top: 14px; }
+
+.ctl { display: flex; flex-direction: column; gap: 2px; }
+.ctl + .ctl { margin-top: 8px; }
+.ctl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ctl label { font-weight: 600; }
+.ctl output { font-family: var(--mono); font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums; }
+.ctl .range-ends { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+input[type="range"] { width: 100%; height: 30px; accent-color: var(--fg); margin: 0; }
+input[type="range"]:focus-visible, button:focus-visible { outline: 3px solid var(--hyp); outline-offset: 2px; }
+
+.measures { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.measures li { display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; }
+.dot { width: 12px; height: 12px; border-radius: 3px; }
+.measures .name { font-weight: 500; }
+.measures .name small { color: var(--muted); font-weight: 400; }
+.num { font-family: var(--mono); font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
+.unit { color: var(--muted); font-size: 12px; font-family: var(--body); font-weight: 400; margin-left: 4px; }
+
+.ratios { display: grid; gap: 8px; }
+.ratio { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; grid-template-areas: "fn q val" "fn frac val"; gap: 0 12px; align-items: center; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: 8px; }
+.ratio .fn { grid-area: fn; align-self: stretch; display: flex; align-items: center; justify-content: center; background: var(--bg); border-radius: 6px; font-family: var(--mono); font-weight: 700; font-size: 17px; white-space: nowrap; }
+.ratio .q { grid-area: q; font-weight: 600; font-size: 14px; }
+.ratio .frac { grid-area: frac; font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ratio .val { grid-area: val; font-family: var(--mono); font-weight: 600; font-size: 24px; font-variant-numeric: tabular-nums; }
+.c-opp { color: var(--opp); } .c-adj { color: var(--adj); } .c-hyp { color: var(--hyp); }
+.bg-opp { background: var(--opp); } .bg-adj { background: var(--adj); } .bg-hyp { background: var(--hyp); }
+.fine { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+.log-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.log-head h2 { margin: 0; font-size: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; padding: 10px 16px; border: 1px solid var(--line); background: transparent; color: var(--fg); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.primary:hover { filter: brightness(1.12); }
+button.ghost:hover { background: var(--bg); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+th, td { padding: 9px 12px; text-align: right; white-space: nowrap; }
+th { font-weight: 600; font-size: 13px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+th .fn { display: block; font-family: var(--mono); font-weight: 700; font-size: 15px; }
+th small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+th:first-child, td:first-child { text-align: left; }
+tbody td { font-family: var(--mono); font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--line); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody td.rt { font-weight: 600; }
+td.empty { text-align: left; font-family: var(--body); color: var(--muted); white-space: normal; padding: 16px 12px; }
+tr.latest td { background: var(--bg); }
+
+.verdict { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--bg); color: var(--muted); font-size: 14px; }
+.verdict.match { background: var(--good-bg); color: var(--good); font-weight: 600; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; max-width: calc(100% - 32px); }
+
+/* Sinhala: taller line boxes for stacked vowel signs, and no letter-spacing (it breaks Sinhala joins) */
+html:lang(si) body { line-height: 1.7; }
+html:lang(si) h1 { line-height: 1.35; letter-spacing: 0; }
+html:lang(si) h2 { line-height: 1.45; }
+html:lang(si) .lede { font-size: 17px; }
+html:lang(si) .fine, html:lang(si) .caption { font-size: 13px; }
+html:lang(si) th small { font-size: 12.5px; }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 id="h1x">Triangle Ratio Lab</h1>
+      <p class="lede" data-i18n="lede">Change the size and keep the angle. Which numbers stay the same?</p>
+    </div>
+    <div class="lang" role="group" aria-label="Language / භාෂාව">
+      <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" lang="si" data-lang="si" aria-pressed="false">සිංහල</button>
+    </div>
+  </div>
+
+  <main class="lab">
+    <section class="panel stage">
+      <canvas id="cv" role="img" data-i18n-aria="ariaCanvas" aria-label="A right-angled triangle drawn on graph paper"></canvas>
+      <p class="caption" data-i18n="caption">1 square = 1 unit</p>
+    </section>
+
+    <section class="panel">
+      <div class="sec">
+        <div class="ctl">
+          <div class="ctl-head"><label for="theta" data-i18n="lblAngle">Angle θ</label><output id="thetaOut" for="theta">30°</output></div>
+          <input id="theta" type="range" min="15" max="75" step="1" value="30">
+          <div class="range-ends"><span>15°</span><span>75°</span></div>
+        </div>
+        <div class="ctl">
+          <div class="ctl-head"><label for="scale" data-i18n="lblSize">Triangle size</label><output id="scaleOut" for="scale">1×</output></div>
+          <input id="scale" type="range" min="1" max="4" step="0.25" value="1">
+          <div class="range-ends"><span>1×</span><span>4×</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="hSides">Side lengths</h2>
+        <ul class="measures">
+          <li><span class="dot bg-opp"></span><span class="name c-opp"><span data-i18n="opp">Opposite</span> <small>y</small></span><span class="num" id="mY"></span></li>
+          <li><span class="dot bg-adj"></span><span class="name c-adj"><span data-i18n="adj">Adjacent</span> <small>x</small></span><span class="num" id="mX"></span></li>
+          <li><span class="dot bg-hyp"></span><span class="name c-hyp"><span data-i18n="hyp">Hypotenuse</span> <small>r</small></span><span class="num" id="mR"></span></li>
+        </ul>
+      </div>
+
+      <div class="sec">
+        <h2 data-i18n="hRatios">Ratios</h2>
+        <div class="ratios" id="ratios"></div>
+        <p class="fine" data-i18n="fine">Worked out from the exact lengths.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel">
+    <div class="log-head">
+      <h2 data-i18n="hTable">Discovery table</h2>
+      <div class="actions">
+        <button id="add" class="primary" type="button" data-i18n="add">Add Current Triangle to Table</button>
+        <button id="clear" class="ghost" type="button" data-i18n="clear">Clear</button>
+      </div>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="thAngle">Angle θ</th>
+            <th class="c-opp" data-i18n="thOpp">Opposite y</th>
+            <th class="c-adj" data-i18n="thAdj">Adjacent x</th>
+            <th class="c-hyp" data-i18n="thHyp">Hypotenuse r</th>
+            <th data-i18n-html="thSin"></th>
+            <th data-i18n-html="thCos"></th>
+            <th data-i18n-html="thTan"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+  </section>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function () {
+  var BASE = 5; // hypotenuse length at 1x size, in units
+  var rows = [], toastTimer = null, lang = 'en';
+  var $ = function (id) { return document.getElementById(id); };
+  var th = $('theta'), sc = $('scale'), cv = $('cv');
+
+  /* ---------- words ----------
+     Sinhala uses the textbook terms (සම්මුඛ පාදය, බද්ධ පාදය, කර්ණය).
+     Symbols and letters (θ, x, y, r, A, B, C, sin, cos, tan, °, ×, ÷) stay as they are. */
+  var I18N = {
+    en: {
+      lede: 'Change the size and keep the angle. Which numbers stay the same?',
+      ariaCanvas: 'A right-angled triangle drawn on graph paper',
+      caption: '1 square = 1 unit',
+      lblAngle: 'Angle θ',
+      lblSize: 'Triangle size',
+      hSides: 'Side lengths',
+      opp: 'Opposite', adj: 'Adjacent', hyp: 'Hypotenuse',
+      units: 'units',
+      hRatios: 'Ratios',
+      fine: 'Worked out from the exact lengths.',
+      hTable: 'Discovery table',
+      add: 'Add Current Triangle to Table',
+      clear: 'Clear',
+      thAngle: 'Angle θ', thOpp: 'Opposite y', thAdj: 'Adjacent x', thHyp: 'Hypotenuse r',
+      thSin: '<span class="fn">sin θ</span><small><span class="c-opp">Opp</span> ÷ <span class="c-hyp">Hyp</span></small>',
+      thCos: '<span class="fn">cos θ</span><small><span class="c-adj">Adj</span> ÷ <span class="c-hyp">Hyp</span></small>',
+      thTan: '<span class="fn">tan θ</span><small><span class="c-opp">Opp</span> ÷ <span class="c-adj">Adj</span></small>',
+      empty: 'Nothing here yet. Press “Add Current Triangle to Table”, change only the size, and add again.',
+      vEmpty: 'Add two triangles with the same angle and different sizes to compare them.',
+      vOne: 'One triangle at {t}° so far. Change the size and add another.',
+      vSpan: 'At {t}°, {n} triangles with hypotenuse from {min} to {max} units. ',
+      vMatch: 'The sides all changed, but sin θ, cos θ and tan θ are the same in every row.',
+      vDiff: 'The ratios differ by up to {s}.',
+      dup: 'That triangle is already in the table. Change the size or the angle first.'
+    },
+    si: {
+      lede: 'කෝණය වෙනස් නොකර ප්‍රමාණය වෙනස් කරන්න. වෙනස් නොවන සංඛ්‍යා මොනවාද?',
+      ariaCanvas: 'කොටු කඩදාසියක අඳින ලද සෘජුකෝණික ත්‍රිකෝණයක්',
+      caption: 'එක් කොටුවක් = ඒකක 1',
+      lblAngle: 'කෝණය θ',
+      lblSize: 'ත්‍රිකෝණයේ ප්‍රමාණය',
+      hSides: 'පාදවල දිග',
+      opp: 'සම්මුඛ පාදය', adj: 'බද්ධ පාදය', hyp: 'කර්ණය',
+      units: 'ඒකක',
+      hRatios: 'අනුපාත',
+      fine: 'ගණනය කර ඇත්තේ නිවැරදි දිග අගයන්ගෙනි.',
+      hTable: 'සොයාගැනීම් වගුව',
+      add: 'මෙම ත්‍රිකෝණය වගුවට එක් කරන්න',
+      clear: 'මකන්න',
+      thAngle: 'කෝණය θ', thOpp: 'සම්මුඛ පාදය y', thAdj: 'බද්ධ පාදය x', thHyp: 'කර්ණය r',
+      thSin: '<span class="fn">sin θ</span><small><span class="c-opp">සම්මුඛ</span> ÷ <span class="c-hyp">කර්ණය</span></small>',
+      thCos: '<span class="fn">cos θ</span><small><span class="c-adj">බද්ධ</span> ÷ <span class="c-hyp">කර්ණය</span></small>',
+      thTan: '<span class="fn">tan θ</span><small><span class="c-opp">සම්මුඛ</span> ÷ <span class="c-adj">බද්ධ</span></small>',
+      empty: 'තවම කිසිවක් නැත. “මෙම ත්‍රිකෝණය වගුවට එක් කරන්න” ඔබා, ප්‍රමාණය පමණක් වෙනස් කර නැවත එක් කරන්න.',
+      vEmpty: 'සංසන්දනය කිරීමට එකම කෝණය සහිත, විවිධ ප්‍රමාණවල ත්‍රිකෝණ දෙකක් එක් කරන්න.',
+      vOne: 'දැනට {t}° ත්‍රිකෝණයක් පමණක් ඇත. ප්‍රමාණය වෙනස් කර තවත් එකක් එක් කරන්න.',
+      vSpan: '{t}° කෝණයේදී, කර්ණය ඒකක {min} සිට {max} දක්වා වූ ත්‍රිකෝණ {n}ක් ඇත. ',
+      vMatch: 'පාද සියල්ල වෙනස් වී ඇතත්, සෑම පේළියකම sin θ, cos θ සහ tan θ සමානයි.',
+      vDiff: 'අනුපාත අතර උපරිම වෙනස {s} කි.',
+      dup: 'මෙම ත්‍රිකෝණය දැනටමත් වගුවේ ඇත. ප්‍රමාණය හෝ කෝණය වෙනස් කරන්න.'
+    }
+  };
+  function t(k) { return I18N[lang][k]; }
+  function tf(k, o) { return t(k).replace(/\{(\w+)\}/g, function (m, n) { return o[n]; }); }
+
+  function cur() {
+    var tt = +th.value, s = +sc.value, a = tt * Math.PI / 180, r = BASE * s;
+    return { t: tt, s: s, r: r, y: r * Math.sin(a), x: r * Math.cos(a) };
+  }
+  function f2(n) { return n.toFixed(2); }
+  function f3(n) { return n.toFixed(3); }
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  /* ---------- canvas ---------- */
+  var WW = 28, WH = 24.5, AX = 4, AY = 21;
+
+  function draw() {
+    var c = cur(), ctx = cv.getContext('2d');
+    var w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    var dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var u = w / WW;
+    var col = { paper: css('--surface'), grid: css('--grid'), grid2: css('--grid2'), fg: css('--fg'), muted: css('--muted'),
+      opp: css('--opp'), adj: css('--adj'), hyp: css('--hyp'), theta: css('--theta') };
+    var fs = Math.max(11, Math.min(14, w / 42)) + (lang === 'si' ? 1 : 0);
+    var lh = fs * (lang === 'si' ? 1.55 : 1.3);
+
+    ctx.fillStyle = col.paper; ctx.fillRect(0, 0, w, h);
+
+    // grid, aligned to vertex A
+    ctx.lineWidth = 1;
+    for (var k = -AX; k <= WW - AX; k++) {
+      ctx.strokeStyle = (k % 5 === 0) ? col.grid2 : col.grid;
+      var gx = Math.round((AX + k) * u) + 0.5;
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+    }
+    for (var m = -(WH - AY); m <= AY; m++) {
+      ctx.strokeStyle = (m % 5 === 0) ? col.grid2 : col.grid;
+      var gy = Math.round((AY - m) * u) + 0.5;
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+    }
+
+    var a = c.t * Math.PI / 180, sin = Math.sin(a), cos = Math.cos(a);
+    var A = { x: AX * u, y: AY * u };
+    var B = { x: A.x + c.x * u, y: A.y };
+    var C = { x: B.x, y: A.y - c.y * u };
+
+    // ghosts: logged triangles with this angle
+    ctx.save();
+    ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = col.hyp; ctx.globalAlpha = 0.55;
+    rows.forEach(function (r) {
+      if (Math.abs(r.t - c.t) > 0.01) return;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(A.x + r.x * u, A.y); ctx.lineTo(A.x + r.x * u, A.y - r.y * u); ctx.closePath(); ctx.stroke();
+    });
+    ctx.restore();
+
+    // fill
+    ctx.save(); ctx.globalAlpha = 0.09; ctx.fillStyle = col.hyp;
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath(); ctx.fill(); ctx.restore();
+
+    // angle wedge
+    var abPx = c.x * u, bcPx = c.y * u, hypPx = c.r * u;
+    var ar = Math.max(14, Math.min(42, 0.4 * Math.min(abPx, hypPx)));
+    ctx.save(); ctx.globalAlpha = 0.25; ctx.fillStyle = col.theta;
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.arc(A.x, A.y, ar, -a, 0, false); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = col.theta; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(A.x, A.y, ar, -a, 0, false); ctx.stroke();
+
+    // right-angle marker
+    var sq = Math.max(6, Math.min(12, 0.3 * Math.min(abPx, bcPx)));
+    ctx.strokeStyle = col.fg; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(B.x - sq, B.y); ctx.lineTo(B.x - sq, B.y - sq); ctx.lineTo(B.x, B.y - sq); ctx.stroke();
+
+    // sides
+    ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.strokeStyle = col.adj; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+    ctx.strokeStyle = col.opp; ctx.beginPath(); ctx.moveTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.stroke();
+    ctx.strokeStyle = col.hyp; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); ctx.stroke();
+
+    // vertices
+    ctx.fillStyle = col.fg;
+    [A, B, C].forEach(function (p) { ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, 6.2832); ctx.fill(); });
+
+    // labels
+    ctx.lineJoin = 'round'; ctx.textBaseline = 'middle';
+    function setFont(wt) { ctx.font = wt + ' ' + fs + 'px Figtree, "Noto Sans Sinhala", system-ui, sans-serif'; }
+    function line(s, x, y, align, color, wt) {
+      setFont(wt); ctx.textAlign = align;
+      ctx.lineWidth = 4; ctx.strokeStyle = col.paper; ctx.strokeText(s, x, y);
+      ctx.fillStyle = color; ctx.fillText(s, x, y);
+    }
+    function block(lines, x, y, align, color) {
+      var top = y - (lines.length - 1) * lh / 2;
+      lines.forEach(function (L, i) { line(L.s, x, top + i * lh, align, color, L.w); });
+    }
+    function blockW(lines) {
+      var mw = 0;
+      lines.forEach(function (L) { setFont(L.w); mw = Math.max(mw, ctx.measureText(L.s).width); });
+      return mw;
+    }
+    function mk(name, val) {
+      return name.split(' ').map(function (s) { return { s: s, w: 700 }; }).concat([{ s: val, w: 600 }]);
+    }
+
+    line('A', A.x - 10, A.y + 15, 'right', col.fg, 700);
+    line('θ = ' + c.t + '°', A.x - 12, A.y - 6, 'right', col.theta, 700);
+    line('B  (90°)', B.x + 10, B.y + 15, 'left', col.fg, 700);
+    line('C', C.x, C.y - 13, 'center', col.fg, 700);
+    line(t('adj') + '  x = ' + f2(c.x), (A.x + B.x) / 2, A.y + 36, 'center', col.adj, 700);
+    var oLines = mk(t('opp'), 'y = ' + f2(c.y));
+    var oy = Math.min((B.y + C.y) / 2, B.y - (oLines.length * lh / 2 + 8));
+    block(oLines, B.x + 10, oy, 'left', col.opp);
+    var hLines = mk(t('hyp'), 'r = ' + f2(c.r));
+    var nx = -sin, ny = -cos;
+    var halfW = blockW(hLines) / 2 + 4, halfH = hLines.length * lh / 2;
+    var d = halfW * Math.abs(nx) + halfH * Math.abs(ny) + 8;
+    block(hLines, (A.x + C.x) / 2 + nx * d, (A.y + C.y) / 2 + ny * d, 'center', col.hyp);
+  }
+
+  /* ---------- readouts ---------- */
+  function withUnit(v) { return v + '<span class="unit">' + t('units') + '</span>'; }
+
+  function updatePanel() {
+    var c = cur();
+    $('thetaOut').textContent = c.t + '°';
+    $('scaleOut').textContent = (c.s % 1 === 0 ? c.s : c.s.toFixed(2).replace(/0$/, '')) + '×';
+    $('mY').innerHTML = withUnit(f2(c.y));
+    $('mX').innerHTML = withUnit(f2(c.x));
+    $('mR').innerHTML = withUnit(f2(c.r));
+    var O = '<span class="c-opp">' + t('opp') + '</span>', Ad = '<span class="c-adj">' + t('adj') + '</span>', H = '<span class="c-hyp">' + t('hyp') + '</span>';
+    $('ratios').innerHTML =
+      ratioCard('sin θ', O + ' ÷ ' + H, f2(c.y) + ' ÷ ' + f2(c.r), f3(c.y / c.r)) +
+      ratioCard('cos θ', Ad + ' ÷ ' + H, f2(c.x) + ' ÷ ' + f2(c.r), f3(c.x / c.r)) +
+      ratioCard('tan θ', O + ' ÷ ' + Ad, f2(c.y) + ' ÷ ' + f2(c.x), f3(c.y / c.x));
+    draw();
+  }
+  function ratioCard(fn, q, frac, val) {
+    return '<div class="ratio"><div class="fn">' + fn + '</div><div class="q">' + q + '</div><div class="frac">' + frac + ' =</div><div class="val">' + val + '</div></div>';
+  }
+
+  /* ---------- table ---------- */
+  function renderRows() {
+    var tb = $('rows');
+    if (!rows.length) {
+      tb.innerHTML = '<tr><td class="empty" colspan="7">' + t('empty') + '</td></tr>';
+    } else {
+      tb.innerHTML = rows.map(function (r, i) {
+        return '<tr' + (i === rows.length - 1 ? ' class="latest"' : '') + '>' +
+          '<td>' + r.t + '°</td>' +
+          '<td class="c-opp">' + f2(r.y) + '</td>' +
+          '<td class="c-adj">' + f2(r.x) + '</td>' +
+          '<td class="c-hyp">' + f2(r.r) + '</td>' +
+          '<td class="rt">' + f3(r.y / r.r) + '</td>' +
+          '<td class="rt">' + f3(r.x / r.r) + '</td>' +
+          '<td class="rt">' + f3(r.y / r.x) + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+    renderVerdict();
+    draw();
+  }
+
+  function renderVerdict() {
+    var v = $('verdict');
+    v.className = 'verdict';
+    if (!rows.length) { v.textContent = t('vEmpty'); return; }
+    var last = rows[rows.length - 1];
+    var grp = rows.filter(function (r) { return Math.abs(r.t - last.t) < 0.01; });
+    if (grp.length < 2) { v.textContent = tf('vOne', { t: last.t }); return; }
+    var sizes = grp.map(function (r) { return r.r; });
+    var spread = function (fn) { var a = grp.map(fn); return Math.max.apply(null, a) - Math.min.apply(null, a); };
+    var s = Math.max(spread(function (r) { return r.y / r.r; }), spread(function (r) { return r.x / r.r; }), spread(function (r) { return r.y / r.x; }));
+    var span = tf('vSpan', { t: last.t, n: grp.length, min: f2(Math.min.apply(null, sizes)), max: f2(Math.max.apply(null, sizes)) });
+    if (s < 0.0005) { v.className = 'verdict match'; v.textContent = span + t('vMatch'); }
+    else { v.textContent = span + tf('vDiff', { s: f3(s) }); }
+  }
+
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+
+  /* ---------- language ---------- */
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (k !== 'h1') el.textContent = t(k);
+    });
+    $('h1x').textContent = l === 'si' ? 'ත්‍රිකෝණ අනුපාත ක්‍රියාකාරකම' : 'Triangle Ratio Lab';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-html]'), function (el) { el.innerHTML = t(el.getAttribute('data-i18n-html')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false'); });
+    try { localStorage.setItem('triangle-lab-lang', l); } catch (e) {}
+    updatePanel();
+    renderRows();
+  }
+  function hashLang() { var h = location.hash.slice(1); return (h === 'en' || h === 'si') ? h : null; }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'), function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      if (hashLang() === l || !location.hash) { if (location.hash.slice(1) !== l) { try { location.hash = l; } catch (e) {} } applyLang(l); }
+      else { location.hash = l; }
+    });
+  });
+  window.addEventListener('hashchange', function () { var l = hashLang(); if (l && l !== lang) applyLang(l); });
+
+  /* ---------- events ---------- */
+  $('add').addEventListener('click', function () {
+    var c = cur();
+    var dup = rows.some(function (r) { return r.t === c.t && r.s === c.s; });
+    if (dup) { toast(t('dup')); return; }
+    rows.push({ t: c.t, s: c.s, r: c.r, x: c.x, y: c.y });
+    renderRows();
+  });
+  $('clear').addEventListener('click', function () { rows = []; renderRows(); });
+
+  th.addEventListener('input', function () { updatePanel(); });
+  sc.addEventListener('input', function () { updatePanel(); });
+
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(cv);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', draw);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  var start = hashLang();
+  if (!start) { try { var s0 = localStorage.getItem('triangle-lab-lang'); if (s0 === 'en' || s0 === 'si') start = s0; } catch (e) {} }
+  applyLang(start || 'en');
+})();
+</script>
+
+</body></html>
