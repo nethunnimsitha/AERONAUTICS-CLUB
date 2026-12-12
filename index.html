@@ -220,13 +220,13 @@ const DRIVE="https://drive.google.com/drive/folders/14NJ2uXGfJSl52s6bGl75K-95CE3
 const DAYS=[
 {k:"day1",n:"Day 1",d:"Fri 4 Dec",sid:"d4",l:["Introduction to Flight","Trigonometry Basics","Resolution of Force"],
  rec:["https://drive.google.com/file/d/1RkMg8nQjvg6eU5QhPkp5nh57w-lWAzmf/view?usp=drive_link","https://drive.google.com/file/d/1a4SbpeBtTmBySDiry4-nnEp6EE9ehTuR/view?usp=drive_link","https://drive.google.com/file/d/1Pqc0Kq9hx0mIRZmwtEvotirXPr51yRbI/view?usp=drive_link"],
- si:[["📐","Trigonometry Notes","PDF · සිංහල (with English terms)","materials/day1-trigonometry-notes-sinhala.pdf"],["❓","Trigonometry Questions & Answers","PDF · සිංහල","materials/day1-trigonometry-qa-sinhala.pdf"]],
- en:[["➡️","Force Resolution Notes","PDF · English","materials/day1-force-resolution-notes-english.pdf"]],
- ix:[["🧪","Triangle Ratio Lab","Interactive tool · සිංහල / English","materials/triangle-ratio-lab.html"]]},
+ si:[["📐","Trigonometry Notes","PDF · සිංහල (with English terms)","day1-trigonometry-notes-sinhala.pdf"],["❓","Trigonometry Questions & Answers","PDF · සිංහල","day1-trigonometry-qa-sinhala.pdf"]],
+ en:[["➡️","Force Resolution Notes","PDF · English","day1-force-resolution-notes-english.pdf"]],
+ ix:[["🧪","Triangle Ratio Lab","Interactive tool · සිංහල / English","triangle-ratio-lab.html"]]},
 {k:"day2",n:"Day 2",d:"Tue 8 Dec",sid:"d8",l:["Trigonometry Basics","Plane Parts","4 Forces"],
  rec:["https://drive.google.com/file/d/19Jr8Olkw_DaSvuJ6aheI6-SmEpXfvEUB/view?usp=drive_link","https://drive.google.com/file/d/1gR_38x0-W2d-502RrpaNewOTItpBR0nU/view?usp=drive_link","https://drive.google.com/file/d/10QPR4SnMC-EmDLEo9tU8GfJccUhJ0HZi/view?usp=drive_link"],
  si:[],
- en:[["✈️","Basics of Aero Modelling","PDF · English slides","materials/day2-basics-of-aeromodelling.pdf"]],ix:[]}];
+ en:[["✈️","Basics of Aero Modelling","PDF · English slides","day2-basics-of-aeromodelling.pdf"]],ix:[]}];
 const REC={};DAYS.forEach(d=>REC[d.sid]=d.rec);
 const card=(c)=>`<a class="card" target="_blank" rel="noopener" href="${c[3]}"><span class="ico">${c[0]}</span><b>${c[1]}</b><small>${c[2]}</small></a>`;
 const mk=(id,html)=>{const s=document.createElement("section");s.id=id;s.innerHTML=html;document.querySelector("main").append(s)};
