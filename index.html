@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Aeronautics Club</title>
-<meta name="claude:search" content="Website of The Aeronautics Club (Aero Club) of R/Emb President’s College. Has tabs for Home, Recordings, Schedule, Team, My ID (members find their Stu_ID with their WhatsApp number) and Contact, with session recordings, December theory plan and social links. Dark sky theme with animated stars and paper planes that launch on every click or tap.">
+<meta name="claude:search" content="Website of The Aeronautics Club (Aero Club) of R/Emb President’s College. Has tabs for Home, Recordings, Schedule, Team, My ID (members look up their Stu_ID by name) and Contact, with session recordings, December theory plan and social links. Dark sky theme with animated stars and paper planes that launch on every click or tap.">
 <style>
 :root{--bg:#050b1a;--bg2:#0b1b3a;--card:rgba(255,255,255,.06);--line:rgba(120,170,255,.25);--tx:#eef4ff;--mu:#9db4dc;--ac:#4f9bff;--gold:#ffd25e;--red:#ff4d4d;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root{--bg:#050b1a;--tx:#eef4ff}}
@@ -99,7 +99,6 @@ footer{text-align:center;color:var(--mu);padding:26px 5vw calc(30px + env(safe-a
 .live .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 .live small{color:var(--mu)}.live a:not(.btn){color:var(--ac)}
-.idc{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -215,11 +214,10 @@ footer{text-align:center;color:var(--mu);padding:26px 5vw calc(30px + env(safe-a
 
 <section id="myid">
   <h2>Find My Stu_ID</h2>
-  <p class="note" style="margin:0 0 14px">Type the WhatsApp number you registered with to see your Stu_ID. Use it as your name when you join the Zoom session.</p>
-  <input id="idq" type="tel" inputmode="tel" placeholder="WhatsApp number, e.g. 077 123 4567" autocomplete="off" aria-label="Your WhatsApp number">
-  <button class="btn" id="idgo" style="margin:0 0 6px">Find my ID</button>
+  <p class="note" style="margin:0 0 14px">Type your name to see your Stu_ID. Use it as your name when you join the Zoom session.</p>
+  <input id="idq" type="search" placeholder="Type your name, e.g. Nethun" autocomplete="off" aria-label="Search your name">
   <div id="idres"></div>
-  <p class="note">Cannot find yourself? Check the number, or try another number you may have used. If you still cannot find it, message us on the WhatsApp channel or email the club.</p>
+  <p class="note">Cannot find yourself? Check the spelling, or try just your first name. If you still cannot find it, message us on the WhatsApp channel or email the club.</p>
 </section>
 
 <section id="connect">
@@ -283,53 +281,34 @@ document.getElementById("sched").onclick=e=>{const el=e.target.closest(".sess");
  :`<div class="vid"><span class="big">🎬</span>Recording for this session will appear here once it is uploaded.</div>`;
  openM(`<span class="role">${s.w} ${s.d} ${s.m} · ${s.tm}</span><h2 style="margin-top:6px">${s.t}</h2>${vid}<ol style="padding-left:20px;line-height:1.8">${s.l.map(x=>"<li>"+x+"</li>").join("")}</ol>${s.im.map(k=>`<img src="${IMG[k]}" alt="${s.t} poster">`).join("")}`)};
 const P=[["meet4","Meeting Announcement · Fri 4 Dec"],["d1","Day 1 · Basic Physics & Maths"],["d2","Day 2 · Aero Club Meeting"],["d3","Day 3 · Fri 11 Dec"],["d4","Day 4 · Tue 15 Dec"],["plan","December Theory Plan"],["p1","Meeting Preview · Day 1"],["p2","Meeting Preview · Day 2"]];
-function renderGal(){document.getElementById("gal").innerHTML=P.map(p=>`<figure data-k="${p[0]}"><img loading="lazy" src="${IMG[p[0]]}" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join("")}renderGal();
+document.getElementById("gal").innerHTML=P.map(p=>`<figure data-k="${p[0]}"><img loading="lazy" src="${IMG[p[0]]}" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join("");
 document.getElementById("gal").onclick=e=>{const f=e.target.closest("figure");if(f){const p=P.find(x=>x[0]===f.dataset.k);openM(`<h2>${p[1]}</h2><img src="${IMG[p[0]]}" alt="${p[1]}">`)}};
 
-const LIVE={date:"2026-12-15",from:"18:30",to:"21:30",title:"Day 4 · Newton’s 1st Law Recap & Helicopter",img:"d4",url:"https://us05web.zoom.us/j/82746251538?pwd=xMrEU9XQIMewKZbV6ivrpYbAyslUmi.1"};
-const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let CURLIVE=null;
-function colombo(){const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:p.year+"-"+p.month+"-"+p.day,t:p.hour+":"+p.minute}}
-function t12(s){let[h,m]=s.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap}
-function showLive(c){
- document.querySelectorAll(".live").forEach(e=>e.remove());CURLIVE=null;
- if(!c||c.off)return;
- const n=colombo();if(n.d!==c.date||n.t>=c.to)return;
- CURLIVE=c;const now=n.t>=c.from;
- const day=new Date(c.date+"T12:00:00+05:30").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"Asia/Colombo"}).replace(",","");
- const when=day+" · "+t12(c.from)+" – "+t12(c.to)+" · Zoom";
- const im=IMG[c.img],url=/^https:\/\//.test(c.url||"")?c.url:"#";
- const el=document.createElement("div");el.className="live";
- el.innerHTML=(im?`<img src="${im}" alt="${esc(c.title)} poster">`:"")+`<div class="lt"><div class="lb"><span class="dot"></span>${now?"LIVE NOW":"TODAY · LIVE SESSION"}</div><b>${esc(c.title)}</b><br><small>${esc(when)}</small><br><small>Join with your Stu_ID as your name. <a href="#" class="fid">Find my ID &amp; mark attendance</a></small></div><a class="btn" target="_blank" rel="noopener" href="${esc(url)}">▶ Join Zoom</a>`;
- if(im)el.querySelector("img").onclick=()=>openM(`<h2>${esc(c.title)}</h2><img src="${im}" alt="${esc(c.title)} poster">`);
- el.querySelector(".fid").onclick=e=>{e.preventDefault();show("myid",1)};
- document.querySelector("main").prepend(el);
-}
-window.setLive=showLive;
-function addPosts(list){
- list.sort((a,b)=>(a.order||0)-(b.order||0)).forEach(p=>{const k="fb_"+p.id;if(!p.img||P.some(x=>x[0]===k))return;IMG[k]=p.img;P.push([k,esc(p.title||"Post")])});
- renderGal();
-}
-window.addPosts=addPosts;
-showLive(LIVE);
+const MEM=[["J.P.Gayeshma Shamindi","AAA0010"],["J.r.s.wenuka","AAA0011"],["P. Chamodi Nehara","AA0012"],["R.S.D Pinidi Sehansa Pujadi","AAA0013"],["W.A. Venuli Yoshithya","AAA0014"],["N.B.Wethmal Samarasinghe","AAA0015"],["Senanayaka Pahandi Shenaya","AAA0016"],["I .Pushpitha Pasindu Pabasara","AA0017"],["G.G. Ashan Sadeesha","AAA0018"],["W.S.Thesath Sethmin","AA0022"],["S.A.N. Nirmani","AA0023"],["Pahan Nethsara Dissanayake","AAA0025"],["R.A.Mihisara Geenath","AA0027"],["J.P Omath Dintharu","AAA0028"],["Piyumini Sahansa","AA0029"],["A.A.D.Vinumi Nethinsa","AAA0030"],["L.Nethuni Denethma","AAA0032"],["Bonuka Bandara","AAA0033"],["P.D.Yuwani Laseya","AAA0036"],["P S Vidasun Sandahara","AA0038"],["R.M.Thenuja Sehas","AA0040"],["K.K.Jayani Amasha","AAA0042"],["A.K.Sithuki Sakithma","AA0043"],["H.A.Tharumini Pahanya","AAA0044"],["Pitavita Gamage Mesandu Matheesha Methsara","AAA0045"],["H.A.Jayandu Chamalka","AAA0046"],["D. W. C. Sejan","AA0047"],["R.G.Sanula Gihansith","AA0048"],["W.D.Sandali Chamathka Withana","AA0050"],["A.Sanula Dinudika","AAA0054"],["Vinuka Insara Jayawardana","AAA0055"],["Thisathma Dinadi Senavirathna","AAA0057"],["Sasith Sipsara Kospalawatta","AA0059"],["D. Sasmitha Kalhara","AA0060"],["Udugama Mahagamage Ranithu Lithum Udugama","AA0061"],["B.W.A.didulaka Abhiman","AA0062"],["S.M Adithya Anushari","AA0063"],["Nethun Nimsitha","AA0064"],["Thanuki Amasha","AA0065"],["M.Sanuthi Januja Prabhathi","AA0066"],["Lakira Lesandul","AA0067"],["P.A.Radeesh Sahansa Disanayake","AA0068"],["Udheera Ayashan","AA0069"],["Dinuli Thehansa","AA0070"],["Sanithu Thiman","AA0071"],["Tharun Sandira","AA0072"],["JAP Lakshan","AA0073"],["K.P Imesh Nirman Anuththara","AA0074"],["H.M.Kavinu Sathnidu Bandara","AA0075"],["J.P.Anupa Hirun","AA0076"],["K M Hasini Dilanka","AA0077"],["Minuli Methsandi","AA0078"],["Jithmi Methasha","AA0079"],["S Gangulal Abhishek","AA0080"],["L.A Chanudi Maheshika","AA0081"],["Jayani Dinethya","AA0082"],["D.V.Akeesa Kithsuki Samarasekara Karunarathna","AA0083"],["H.S Vinuga Nethmira Rathnayake","AA0084"],["K.Gehansa Sahanli","AA0085"],["D.K.Seneth Methsilu Abeyrathna","AA0086"],["H.Imashi Abhimani Karunathilaka","AA0088"],["Induwara Akash","AAA0090"]];
 (function(){
- const q=document.getElementById("idq"),go=document.getElementById("idgo"),out=document.getElementById("idres");let found=null;
- const say=t=>{out.innerHTML='<p class="note">'+t+'</p>'};
- function render(){out.innerHTML=found.people.map((p,i)=>`<div class="idc"><b>${esc(p.name)}</b><span class="sid">${esc(p.sid)}</span>${CURLIVE?`<button class="btn mk" data-i="${i}" style="margin:0;padding:8px 14px;font-size:13px">✅ Mark attendance</button>`:""}</div>`).join("")+(found.people.length>1?'<p class="note">More than one member is registered with this number. Mark attendance for each one separately.</p>':"")}
- out.onclick=async e=>{const b=e.target.closest(".mk");if(!b||b.disabled||!CURLIVE)return;const p=found.people[b.dataset.i];b.disabled=true;b.textContent="Saving…";
-  try{await AERO.mark(found.h,p,CURLIVE.date);b.textContent="✔ Marked present"}
-  catch(err){console.warn(err);const dup=err&&err.code==="permission-denied";b.textContent=dup?"✔ Already marked":"Could not save, try again";b.disabled=dup}};
- async function find(){
-  if(!window.AERO)return say("Still loading, please try again in a moment.");
-  go.disabled=true;say("Searching…");
-  try{const r=await AERO.find(q.value);
-   if(r.bad)say("Please type your full WhatsApp number.");
-   else if(!r.people.length){found=null;say("No member found with this number. Check it and try again.")}
-   else{found=r;render()}
-  }catch(err){console.warn(err);say("Could not search right now. Please try again later.")}
-  setTimeout(()=>go.disabled=false,800);
- }
- go.onclick=find;q.onkeydown=e=>{if(e.key==="Enter")find()};
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+ const idx=MEM.map(m=>({n:m[0],i:m[1],k:" "+norm(m[0])+" "}));
+ const q=document.getElementById("idq"),out=document.getElementById("idres");
+ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ q.oninput=()=>{
+  const v=norm(q.value);
+  if(v.length<3){out.innerHTML=v?'<p class="note">Keep typing…</p>':"";return}
+  const t=v.split(" ");
+  const r=idx.filter(m=>t.every(w=>m.k.includes(w))).slice(0,6);
+  out.innerHTML=r.length?r.map(m=>`<div class="idc"><b>${esc(m.n)}</b><span class="sid">${m.i}</span></div>`).join("")
+   +(r.length===6?'<p class="note">Showing the first 6 matches. Type more of your name to narrow it down.</p>':""):'<p class="note">No match found. Try a different spelling or just your first name.</p>';
+ };
+})();
+const LIVE={date:"2026-12-15",from:"18:30",to:"21:30",title:"Day 4 · Newton’s 1st Law Recap & Helicopter",when:"Tue 15 Dec · 6:30 PM – 9:30 PM · Zoom",img:"d4",url:"https://us05web.zoom.us/j/82746251538?pwd=xMrEU9XQIMewKZbV6ivrpYbAyslUmi.1"};
+(function(){
+ const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ const d=p.year+"-"+p.month+"-"+p.day,t=p.hour+":"+p.minute;
+ if(d!==LIVE.date||t>=LIVE.to)return;
+ const now=t>=LIVE.from;
+ const el=document.createElement("div");el.className="live";
+ el.innerHTML=`<img src="${IMG[LIVE.img]}" alt="${LIVE.title} poster"><div class="lt"><div class="lb"><span class="dot"></span>${now?"LIVE NOW":"TODAY · LIVE SESSION"}</div><b>${LIVE.title}</b><br><small>${LIVE.when}</small><br><small>Join with your Stu_ID as your name. <a href="#" data-go="myid">Find my ID</a></small></div><a class="btn" target="_blank" rel="noopener" href="${LIVE.url}">▶ Join Zoom</a>`;
+ el.querySelector("img").onclick=()=>openM(`<h2>${LIVE.title}</h2><img src="${IMG[LIVE.img]}" alt="${LIVE.title} poster">`);
+ document.querySelector("main").prepend(el);
 })();
 const secs=[...document.querySelectorAll("section")],btns=[...document.querySelectorAll("nav button")];
 function show(t,push){
@@ -366,20 +345,6 @@ rs();addEventListener("resize",rs);
  x.globalAlpha=.4+.5*Math.sin(s.t);x.fillStyle="#cfe3ff";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(loop)})();
 
 show(location.hash.slice(1)||"home");
-</script>
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getFirestore,doc,getDoc,getDocs,collection,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const db=getFirestore(initializeApp({apiKey:"AIzaSyAYF8FjmkOGjsmsBYKF51sVqTLYsJYzcSo",authDomain:"aero-club-epc.firebaseapp.com",projectId:"aero-club-epc",appId:"1:625626535104:web:69b6203f8713d8b29a8925"}));
-const SALT="aero-club-epc:v1";
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
-async function hashPhone(s){const d=String(s).replace(/[Oo]/g,"0").replace(/\D/g,"");if(d.length<9)return null;return hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+":"+d.slice(-9))))}
-window.AERO={
- async find(phone){const h=await hashPhone(phone);if(!h)return{bad:1};const s=await getDoc(doc(db,"members",h));return{h,people:s.exists()?(s.data().people||[]):[]}},
- async mark(h,p,session){await setDoc(doc(db,"attendance",session+"_"+p.sid),{h,sid:p.sid,name:p.name,session,ts:serverTimestamp()})}
-};
-try{const q=await getDocs(collection(db,"posts"));window.addPosts(q.docs.map(d=>({id:d.id,...d.data()})))}catch(e){console.warn("posts",e)}
-try{const s=await getDoc(doc(db,"config","live"));if(s.exists())window.setLive(s.data())}catch(e){console.warn("live",e)}
 </script>
 </body>
 </html>
