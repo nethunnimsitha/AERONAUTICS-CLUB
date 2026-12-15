@@ -92,6 +92,13 @@ footer{text-align:center;color:var(--mu);padding:26px 5vw calc(30px + env(safe-a
 #idq:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(79,155,255,.3)}
 .idc{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:520px}
 .idc b{font-size:17px}.idc .sid{background:var(--gold);color:#111;font-weight:900;letter-spacing:.08em;padding:8px 14px;border-radius:99px;font-size:16px;white-space:nowrap}
+.live{position:relative;z-index:1;width:calc(100% - 10vw);max-width:1000px;margin:18px auto 0;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,77,77,.2),rgba(79,155,255,.14));border:1px solid var(--red);border-radius:18px}
+.live img{width:72px;border-radius:10px;cursor:pointer;border:1px solid var(--line)}
+.live .lt{flex:1;min-width:200px;line-height:1.5}
+.live .lb{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--red)}
+.live .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.live small{color:var(--mu)}.live a:not(.btn){color:var(--ac)}
 </style>
 </head>
 <body>
@@ -291,6 +298,17 @@ const MEM=[["J.P.Gayeshma Shamindi","AAA0010"],["J.r.s.wenuka","AAA0011"],["P. C
   out.innerHTML=r.length?r.map(m=>`<div class="idc"><b>${esc(m.n)}</b><span class="sid">${m.i}</span></div>`).join("")
    +(r.length===6?'<p class="note">Showing the first 6 matches. Type more of your name to narrow it down.</p>':""):'<p class="note">No match found. Try a different spelling or just your first name.</p>';
  };
+})();
+const LIVE={date:"2026-12-15",from:"18:30",to:"21:30",title:"Day 4 · Newton’s 1st Law Recap & Helicopter",when:"Tue 15 Dec · 6:30 PM – 9:30 PM · Zoom",img:"d4",url:"https://us05web.zoom.us/j/82746251538?pwd=xMrEU9XQIMewKZbV6ivrpYbAyslUmi.1"};
+(function(){
+ const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ const d=p.year+"-"+p.month+"-"+p.day,t=p.hour+":"+p.minute;
+ if(d!==LIVE.date||t>=LIVE.to)return;
+ const now=t>=LIVE.from;
+ const el=document.createElement("div");el.className="live";
+ el.innerHTML=`<img src="${IMG[LIVE.img]}" alt="${LIVE.title} poster"><div class="lt"><div class="lb"><span class="dot"></span>${now?"LIVE NOW":"TODAY · LIVE SESSION"}</div><b>${LIVE.title}</b><br><small>${LIVE.when}</small><br><small>Join with your Stu_ID as your name. <a href="#" data-go="myid">Find my ID</a></small></div><a class="btn" target="_blank" rel="noopener" href="${LIVE.url}">▶ Join Zoom</a>`;
+ el.querySelector("img").onclick=()=>openM(`<h2>${LIVE.title}</h2><img src="${IMG[LIVE.img]}" alt="${LIVE.title} poster">`);
+ document.querySelector("main").prepend(el);
 })();
 const secs=[...document.querySelectorAll("section")],btns=[...document.querySelectorAll("nav button")];
 function show(t,push){
