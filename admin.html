@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Aero Club Admin</title>
+<style>
+:root{--bg:#050b1a;--card:rgba(255,255,255,.06);--line:rgba(120,170,255,.25);--tx:#eef4ff;--mu:#9db4dc;--ac:#4f9bff;--gold:#ffd25e;--red:#ff4d4d;--ok:#5ee6a0;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px 4vw 60px;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:24px}h2{font-size:19px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0 16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--tx);font:inherit}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+button{background:var(--ac);color:#fff;border:0;border-radius:99px;padding:10px 20px;font:700 14px inherit;font-family:inherit;cursor:pointer;margin:12px 8px 0 0}
+button.o{background:none;border:1px solid var(--ac);color:var(--ac)}
+button.d{background:var(--red);padding:6px 12px;margin:0;font-size:12px}
+button:disabled{opacity:.5;cursor:default}
+.msg{margin-top:10px;font-size:14px;color:var(--mu)}.msg.ok{color:var(--ok)}.msg.er{color:var(--red)}
+.hide{display:none!important}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.posts div{border:1px solid var(--line);border-radius:12px;padding:8px;font-size:13px}
+.posts img{width:100%;border-radius:8px;display:block;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}.chk input{width:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.sc{overflow-x:auto}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--gold);color:#111;font-weight:800;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <h1>✈️ Aero Club Admin</h1>
+  <div><span id="who" class="msg" style="margin:0"></span> <button id="in">Sign in with Google</button><button id="out" class="o hide">Sign out</button></div>
+</div>
+<div id="gate" class="card"><p>Sign in with the club’s admin Google account to manage the website.</p></div>
+<p id="denied" class="msg er hide"></p>
+
+<div id="app" class="hide">
+
+<div class="card">
+  <h2>🔴 Live session banner</h2>
+  <p class="msg" style="margin:0 0 6px">Shows on the website only on this date (Sri Lanka time) and disappears after the end time.</p>
+  <div class="row">
+    <div><label>Date</label><input id="ld" type="date"></div>
+    <div><label>Starts</label><input id="lf" type="time" value="18:30"></div>
+    <div><label>Ends</label><input id="lt" type="time" value="21:30"></div>
+  </div>
+  <label>Title</label><input id="ltitle" placeholder="Day 5 · Newton’s 2nd Law">
+  <label>Zoom link</label><input id="lurl" placeholder="https://...zoom.us/j/...">
+  <label>Poster (optional)</label><select id="limg"><option value="">No poster</option></select>
+  <div class="chk"><input type="checkbox" id="loff"><label for="loff" style="margin:0;color:var(--tx)">Hide the banner (turn off)</label></div>
+  <button id="lsave">Save live session</button><span id="lmsg" class="msg"></span>
+</div>
+
+<div class="card">
+  <h2>🖼️ Posts</h2>
+  <label>Title</label><input id="ptitle" placeholder="Day 5 · Fri 18 Dec">
+  <label>Poster image (png / jpg / webp)</label><input id="pfile" type="file" accept="image/*">
+  <button id="padd">Add post</button><span id="pmsg" class="msg"></span>
+  <div id="plist" class="posts"></div>
+</div>
+
+<div class="card">
+  <h2>👥 Members (for the “Find my ID” lookup)</h2>
+  <p class="msg" style="margin:0 0 6px">In the Google Sheet use File → Download → CSV, then choose that file here. WhatsApp numbers are scrambled (hashed) before they are saved, so nobody can read them from the website.</p>
+  <input id="mfile" type="file" accept=".csv,text/csv,text/plain">
+  <label>or paste the CSV text</label><textarea id="mtext"></textarea>
+  <div class="chk"><input type="checkbox" id="maero" checked><label for="maero" style="margin:0;color:var(--tx)">Aeronautics club members only</label></div>
+  <button id="mprev" class="o">Preview</button><button id="mgo" disabled>Import to website</button>
+  <div id="mmsg" class="msg"></div>
+  <p class="msg">Members saved on the website now: <b id="mcount">…</b></p>
+</div>
+
+<div class="card">
+  <h2>✅ Attendance</h2>
+  <div class="row"><div><label>Session date</label><input id="ad" type="date"></div></div>
+  <button id="aload">Load attendance</button><button id="acsv" class="o" disabled>Download CSV</button>
+  <div id="amsg" class="msg"></div>
+  <div id="atab" class="sc"></div>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,getDocs,addDoc,deleteDoc,collection,writeBatch,query,where,limit} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app=initializeApp({apiKey:"AIzaSyAYF8FjmkOGjsmsBYKF51sVqTLYsJYzcSo",authDomain:"aero-club-epc.firebaseapp.com",projectId:"aero-club-epc",appId:"1:625626535104:web:69b6203f8713d8b29a8925"});
+const auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const msg=(id,t,c)=>{const e=$(id);e.textContent=t;e.className="msg"+(c?" "+c:"")};
+const SALT="aero-club-epc:v1";
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const hash9=async d=>hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+":"+d)));
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Colombo"}).format(new Date());
+const BUILTIN=[["d4","Day 4 poster"],["d3","Day 3 poster"],["d2","Day 2 poster"],["d1","Day 1 poster"],["meet4","Meeting announcement (4 Dec)"],["plan","December plan"]];
+
+$("in").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>msg("denied",e.code==="auth/unauthorized-domain"?"This website address is not allowed yet. In Firebase: Authentication → Settings → Authorized domains → add it.":"Sign-in failed: "+e.message,"er"));
+$("out").onclick=()=>signOut(auth);
+
+onAuthStateChanged(auth,async u=>{
+  $("denied").classList.add("hide");
+  $("in").classList.toggle("hide",!!u);$("out").classList.toggle("hide",!u);
+  $("who").textContent=u?u.email:"";
+  $("app").classList.add("hide");$("gate").classList.toggle("hide",!!u);
+  if(!u)return;
+  try{await getDocs(query(collection(db,"members"),limit(1)))}
+  catch(e){const d=$("denied");d.textContent="This account ("+u.email+") is not an admin. Add the email to the admin list in the Firestore rules, then sign in again.";d.classList.remove("hide");return}
+  $("app").classList.remove("hide");
+  $("ld").value=$("ad").value=today();
+  await loadPosts();await loadLive();countMembers();
+});
+
+/* ---------- live ---------- */
+async function loadLive(){
+  const s=await getDoc(doc(db,"config","live"));if(!s.exists())return;const c=s.data();
+  $("ld").value=c.date||today();$("lf").value=c.from||"18:30";$("lt").value=c.to||"21:30";
+  $("ltitle").value=c.title||"";$("lurl").value=c.url||"";$("limg").value=c.img||"";$("loff").checked=!!c.off;
+}
+$("lsave").onclick=async()=>{
+  const c={date:$("ld").value,from:$("lf").value,to:$("lt").value,title:$("ltitle").value.trim(),url:$("lurl").value.trim(),img:$("limg").value,off:$("loff").checked};
+  if(!c.date||!c.from||!c.to||!c.title)return msg("lmsg","Fill the date, times and title.","er");
+  if(!/^https:\/\//.test(c.url))return msg("lmsg","The Zoom link must start with https://","er");
+  try{await setDoc(doc(db,"config","live"),c);msg("lmsg","Saved. The website will show it on "+c.date+".","ok")}catch(e){msg("lmsg","Could not save: "+e.message,"er")}
+};
+
+/* ---------- posts ---------- */
+async function loadPosts(){
+  const q=await getDocs(collection(db,"posts"));
+  const items=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+  $("plist").innerHTML=items.map(p=>`<div><img src="${p.img}" alt=""><b>${esc(p.title)}</b><br><button class="d" data-id="${p.id}">Delete</button></div>`).join("")||'<p class="msg">No posts added here yet.</p>';
+  const keep=$("limg").value;
+  $("limg").innerHTML='<option value="">No poster</option>'+BUILTIN.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("")+items.map(p=>`<option value="fb_${p.id}">${esc(p.title)}</option>`).join("");
+  $("limg").value=keep;
+}
+$("plist").onclick=async e=>{const b=e.target.closest("button[data-id]");if(!b||!confirm("Delete this post?"))return;await deleteDoc(doc(db,"posts",b.dataset.id));loadPosts()};
+function toDataUrl(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{
+  const w=Math.min(900,img.width),h=Math.round(img.height*w/img.width),c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);
+  let q=.82,u=c.toDataURL("image/webp",q);while(u.length>850000&&q>.3){q-=.12;u=c.toDataURL("image/webp",q)}
+  u.length>850000?rej(new Error("Image is too large")):res(u)};img.onerror=()=>rej(new Error("Not an image"));img.src=URL.createObjectURL(file)})}
+$("padd").onclick=async()=>{
+  const t=$("ptitle").value.trim(),f=$("pfile").files[0];if(!t||!f)return msg("pmsg","Add a title and choose an image.","er");
+  $("padd").disabled=true;msg("pmsg","Uploading…");
+  try{const img=await toDataUrl(f);await addDoc(collection(db,"posts"),{title:t,img,order:Date.now()});msg("pmsg","Post added. It shows on the Posts tab.","ok");$("ptitle").value="";$("pfile").value="";await loadPosts()}
+  catch(e){msg("pmsg","Could not add: "+e.message,"er")}
+  $("padd").disabled=false;
+};
+
+/* ---------- members ---------- */
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==","){r.push(f);f=""}else if(c=="\n"){r.push(f);rows.push(r);r=[];f=""}else if(c!="\r")f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}return rows}
+function phones(s){const out=[];String(s||"").split(/[\/,;]|whatsapp|\band\b/i).forEach(p=>{const d=p.replace(/[Oo]/g,"0").replace(/\D/g,"");if(d.length>=9&&d.length<=12)out.push(d.slice(-9))});return[...new Set(out)]}
+const clean=s=>String(s||"").replace(/\s+/g," ").trim();
+let pending=null;
+async function buildMembers(text){
+  const rows=parseCSV(text).filter(r=>r.some(x=>x.trim()));if(rows.length<2)throw new Error("No rows found in the CSV.");
+  const H=rows[0].map(x=>x.toLowerCase()),find=re=>H.findIndex(x=>re.test(x));
+  const iN=H.findIndex(x=>x.trim()==="name"),iP=find(/whatsapp|phone|mobile/),iS=find(/stu_?id|student id|tag/),iC=find(/club/);
+  if(iN<0||iP<0||iS<0)throw new Error("Could not find the Name, WhatsApp Number and Stu_ID columns.");
+  const only=$("maero").checked,map=new Map(),sids=new Map();let skipped=0,nophone=[];
+  for(const r of rows.slice(1)){
+    const name=clean(r[iN]),sid=clean(r[iS]);const club=iC>=0?r[iC]:"";
+    if(!name||!sid){skipped++;continue}
+    if(only&&iC>=0&&!/aeronautics/i.test(club)){skipped++;continue}
+    const ph=phones(r[iP]);if(!ph.length){nophone.push(name);continue}
+    sids.set(sid,(sids.get(sid)||[]).concat(name));
+    for(const p of ph){const h=await hash9(p);const e=map.get(h)||[];if(!e.some(x=>x.sid===sid))e.push({name,sid});map.set(h,e)}
+  }
+  const dups=[...sids].filter(([,n])=>n.length>1);
+  return{map,students:sids.size,skipped,nophone,dups};
+}
+async function preview(){
+  try{const t=$("mtext").value||(await $("mfile").files[0]?.text())||"";if(!t.trim())return msg("mmsg","Choose a CSV file or paste the text first.","er");
+    const r=await buildMembers(t);pending=r;
+    let m=`${r.students} students, ${r.map.size} phone numbers ready. ${r.skipped} rows skipped (other club or empty).`;
+    if(r.nophone.length)m+=` No valid phone: ${r.nophone.join(", ")}.`;
+    if(r.dups.length)m+=` Same Stu_ID used twice: ${r.dups.map(d=>d[0]+" ("+d[1].join(" / ")+")").join("; ")}. Fix these in the sheet.`;
+    msg("mmsg",m,r.dups.length||r.nophone.length?"":"ok");$("mgo").disabled=!r.map.size}
+  catch(e){pending=null;$("mgo").disabled=true;msg("mmsg",e.message,"er")}
+}
+$("mprev").onclick=preview;
+$("mfile").onchange=async()=>{$("mtext").value="";preview()};
+$("mgo").onclick=async()=>{
+  if(!pending)return;$("mgo").disabled=true;msg("mmsg","Importing…");
+  try{const items=[...pending.map];
+    for(let i=0;i<items.length;i+=400){const b=writeBatch(db);items.slice(i,i+400).forEach(([h,people])=>b.set(doc(db,"members",h),{people,sids:people.map(p=>p.sid)}));await b.commit()}
+    msg("mmsg","Imported "+pending.students+" students. “Find my ID” now works on the website.","ok");pending=null;countMembers()}
+  catch(e){msg("mmsg","Import failed: "+e.message,"er")}
+};
+async function countMembers(){try{$("mcount").textContent=(await getDocs(collection(db,"members"))).size+" phone numbers"}catch(e){$("mcount").textContent="?"}}
+
+/* ---------- attendance ---------- */
+let csv="";
+$("aload").onclick=async()=>{
+  const d=$("ad").value;if(!d)return;msg("amsg","Loading…");
+  try{
+    const a=await getDocs(query(collection(db,"attendance"),where("session","==",d)));
+    const present=a.docs.map(x=>x.data()).sort((x,y)=>(x.ts?.seconds||0)-(y.ts?.seconds||0));
+    const m=await getDocs(collection(db,"members"));const all=new Map();m.docs.forEach(x=>(x.data().people||[]).forEach(p=>all.set(p.sid,p.name)));
+    const ps=new Set(present.map(p=>p.sid)),absent=[...all].filter(([s])=>!ps.has(s)).sort();
+    const tm=p=>p.ts?new Date(p.ts.seconds*1000).toLocaleTimeString("en-GB",{timeZone:"Asia/Colombo",hour:"2-digit",minute:"2-digit"}):"";
+    $("atab").innerHTML=`<table><tr><th>Status</th><th>Stu_ID</th><th>Name</th><th>Time</th></tr>`+present.map(p=>`<tr><td><span class="pill">PRESENT</span></td><td>${esc(p.sid)}</td><td>${esc(p.name)}</td><td>${tm(p)}</td></tr>`).join("")+absent.map(([s,n])=>`<tr><td>Absent</td><td>${esc(s)}</td><td>${esc(n)}</td><td></td></tr>`).join("")+`</table>`;
+    msg("amsg",`${present.length} present, ${absent.length} absent (of ${all.size} members).`,"ok");
+    const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+    csv="Status,Stu_ID,Name,Time\n"+present.map(p=>["Present",p.sid,p.name,tm(p)].map(q).join(",")).concat(absent.map(([s,n])=>["Absent",s,n,""].map(q).join(","))).join("\n");
+    $("acsv").disabled=false;
+  }catch(e){msg("amsg","Could not load: "+e.message,"er")}
+};
+$("acsv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="attendance-"+$("ad").value+".csv";a.click()};
+</script>
+</body>
+</html>
