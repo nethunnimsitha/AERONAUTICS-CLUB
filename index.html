@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Aeronautics Club</title>
-<meta name="claude:search" content="Website of The Aeronautics Club (Aero Club) of R/Emb President’s College. Has tabs for Home, Recordings, Schedule, Team, My ID (members find their Stu_ID with their WhatsApp number) and Contact, with session recordings, December theory plan and social links. Dark sky theme with animated stars and paper planes that launch on every click or tap.">
+<meta name="claude:search" content="Website of The Aeronautics Club (Aero Club) of R/Emb President’s College. Has tabs for Home, Recordings, Schedule, Team, My ID (members find their Stu_ID by typing their name) and Contact, with session recordings, December theory plan and social links. Dark sky theme with animated stars and paper planes that launch on every click or tap.">
 <style>
 :root{--bg:#050b1a;--bg2:#0b1b3a;--card:rgba(255,255,255,.06);--line:rgba(120,170,255,.25);--tx:#eef4ff;--mu:#9db4dc;--ac:#4f9bff;--gold:#ffd25e;--red:#ff4d4d;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root{--bg:#050b1a;--tx:#eef4ff}}
@@ -215,11 +215,11 @@ footer{text-align:center;color:var(--mu);padding:26px 5vw calc(30px + env(safe-a
 
 <section id="myid">
   <h2>Find My Stu_ID</h2>
-  <p class="note" style="margin:0 0 14px">Type the WhatsApp number you registered with to see your Stu_ID. Use it as your name when you join the Zoom session.</p>
-  <input id="idq" type="tel" inputmode="tel" placeholder="WhatsApp number, e.g. 077 123 4567" autocomplete="off" aria-label="Your WhatsApp number">
+  <p class="note" style="margin:0 0 14px">Type your name as you registered it to see your Stu_ID. Use it as your name when you join the Zoom session.</p>
+  <input id="idq" type="text" placeholder="Your name, e.g. Nethun Nimsitha" autocomplete="off" aria-label="Your name">
   <button class="btn" id="idgo" style="margin:0 0 6px">Find my ID</button>
   <div id="idres"></div>
-  <p class="note">Cannot find yourself? Check the number, or try another number you may have used. If you still cannot find it, message us on the WhatsApp channel or email the club.</p>
+  <p class="note">Cannot find yourself? Check the spelling, or try your full name or the initials you used when registering. If you still cannot find it, message us on the WhatsApp channel or email the club.</p>
 </section>
 
 <section id="connect">
@@ -313,21 +313,22 @@ function addPosts(list){
 window.addPosts=addPosts;
 showLive(LIVE);
 (function(){
+ const STU=[{"name": "J.P.Gayeshma Shamindi", "sid": "AAA0010"}, {"name": "J.R.S.WENUKA", "sid": "AAA0011"}, {"name": "P. Chamodi Nehara", "sid": "AA0012"}, {"name": "R.S.D Pinidi Sehansa Pujadi", "sid": "AAA0013"}, {"name": "W.A. Venuli Yoshithya", "sid": "AAA0014"}, {"name": "N.B.Wethmal samarasinghe", "sid": "AAA0015"}, {"name": "Senanayaka Pahandi Shenaya", "sid": "AAA0016"}, {"name": "I .Pushpitha pasindu pabasara", "sid": "AA0017"}, {"name": "G.G. Ashan Sadeesha", "sid": "AAA0018"}, {"name": "W.S.Thesath Sethmin", "sid": "AA0022"}, {"name": "S.A.N. Nirmani", "sid": "AA0023"}, {"name": "Pahan Nethsara Dissanayake", "sid": "AAA0025"}, {"name": "R.A.Mihisara Geenath", "sid": "AA0027"}, {"name": "J.P Omath Dintharu", "sid": "AAA0028"}, {"name": "Piyumini sahansa", "sid": "AA0029"}, {"name": "A.A.D.Vinumi Nethinsa", "sid": "AAA0030"}, {"name": "L.Nethuni Denethma", "sid": "AAA0032"}, {"name": "bonuka bandara", "sid": "AAA0033"}, {"name": "P.D.Yuwani Laseya", "sid": "AAA0036"}, {"name": "P S VIDASUN SANDAHARA", "sid": "AA0038"}, {"name": "R.M.Thenuja Sehas", "sid": "AA0040"}, {"name": "K.K.Jayani Amasha", "sid": "AAA0042"}, {"name": "A.K.Sithuki Sakithma", "sid": "AA0043"}, {"name": "H.A.Tharumini pahanya", "sid": "AAA0044"}, {"name": "Pitavita Gamage Mesandu Matheesha Methsara", "sid": "AAA0045"}, {"name": "H.A.Jayandu Chamalka", "sid": "AAA0046"}, {"name": "D. W. C. Sejan", "sid": "AA0047"}, {"name": "R.G.Sanula Gihansith", "sid": "AA0048"}, {"name": "W.D.Sandali Chamathka Withana", "sid": "AA0050"}, {"name": "A.Sanula Dinudika", "sid": "AAA0054"}, {"name": "Vinuka insara jayawardana", "sid": "AAA0055"}, {"name": "Thisathma dinadi senavirathna", "sid": "AAA0057"}, {"name": "Sasith sipsara kospalawatta", "sid": "AA0059"}, {"name": "D. Sasmitha Kalhara", "sid": "AA0060"}, {"name": "Udugama Mahagamage Ranithu Lithum Udugama", "sid": "AA0061"}, {"name": "B.W.A.didulaka abhiman", "sid": "AA0062"}, {"name": "S.M Adithya Anushari", "sid": "AA0063"}, {"name": "Nethun Nimsitha", "sid": "AA0064"}, {"name": "Thanuki Amasha", "sid": "AA0065"}, {"name": "M.Sanuthi januja prabhathi", "sid": "AA0066"}, {"name": "Lakira Lesandul", "sid": "AA0067"}, {"name": "P.A.Radeesh Sahansa Disanayake", "sid": "AA0068"}, {"name": "Udheera ayashan", "sid": "AA0069"}, {"name": "Dinuli thehansa", "sid": "AA0070"}, {"name": "Sanithu Thiman", "sid": "AA0071"}, {"name": "Tharun sandira", "sid": "AA0072"}, {"name": "JAP lakshan", "sid": "AA0073"}, {"name": "K.P Imesh Nirman Anuththara", "sid": "AA0074"}, {"name": "H.M.Kavinu Sathnidu Bandara", "sid": "AA0075"}, {"name": "J.P.Anupa Hirun", "sid": "AA0076"}, {"name": "K M HASINI DILANKA", "sid": "AA0077"}, {"name": "Minuli Methsandi", "sid": "AA0078"}, {"name": "Jithmi methasha", "sid": "AA0079"}, {"name": "S GANGULAL ABHISHEK", "sid": "AA0080"}, {"name": "L.A Chanudi maheshika", "sid": "AA0081"}, {"name": "Jayani Dinethya", "sid": "AA0082"}, {"name": "D.V.Akeesa kithsuki Samarasekara Karunarathna", "sid": "AA0083"}, {"name": "H.S Vinuga Nethmira Rathnayake", "sid": "AA0084"}, {"name": "K.Gehansa Sahanli", "sid": "AA0085"}, {"name": "D.K.Seneth Methsilu Abeyrathna", "sid": "AA0086"}, {"name": "H.Imashi Abhimani Karunathilaka", "sid": "AA0088"}, {"name": "Sayuni Nimsara Disathya Hatharasinghe", "sid": "AAA0089"}, {"name": "Induwara akash", "sid": "AAA0090"}, {"name": "K.chenuli Upethma", "sid": "AA0091"}];
+ const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
  const q=document.getElementById("idq"),go=document.getElementById("idgo"),out=document.getElementById("idres");let found=null;
  const say=t=>{out.innerHTML='<p class="note">'+t+'</p>'};
- function render(){out.innerHTML=found.people.map((p,i)=>`<div class="idc"><b>${esc(p.name)}</b><span class="sid">${esc(p.sid)}</span>${CURLIVE?`<button class="btn mk" data-i="${i}" style="margin:0;padding:8px 14px;font-size:13px">✅ Mark attendance</button>`:""}</div>`).join("")+(found.people.length>1?'<p class="note">More than one member is registered with this number. Mark attendance for each one separately.</p>':"")}
+ function render(){out.innerHTML=found.people.map((p,i)=>`<div class="idc"><b>${esc(p.name)}</b><span class="sid">${esc(p.sid)}</span>${CURLIVE?`<button class="btn mk" data-i="${i}" style="margin:0;padding:8px 14px;font-size:13px">✅ Mark attendance</button>`:""}</div>`).join("")+(found.people.length>1?'<p class="note">More than one name matches. Pick your own name only.</p>':"")}
  out.onclick=async e=>{const b=e.target.closest(".mk");if(!b||b.disabled||!CURLIVE)return;const p=found.people[b.dataset.i];b.disabled=true;b.textContent="Saving…";
-  try{await AERO.mark(found.h,p,CURLIVE.date);b.textContent="✔ Marked present"}
+  try{await AERO.mark(null,p,CURLIVE.date);b.textContent="✔ Marked present"}
   catch(err){console.warn(err);const dup=err&&err.code==="permission-denied";b.textContent=dup?"✔ Already marked":"Could not save, try again";b.disabled=dup}};
  async function find(){
-  if(!window.AERO)return say("Still loading, please try again in a moment.");
-  go.disabled=true;say("Searching…");
-  try{const r=await AERO.find(q.value);
-   if(r.bad)say("Please type your full WhatsApp number.");
-   else if(!r.people.length){found=null;say("No member found with this number. Check it and try again.")}
-   else{found=r;render()}
-  }catch(err){console.warn(err);say("Could not search right now. Please try again later.")}
-  setTimeout(()=>go.disabled=false,800);
+  const t=norm(q.value);
+  if(t.replace(/ /g,"").length<4){found=null;return say("Please type your name (at least 4 letters).")}
+  const w=t.split(" ").filter(Boolean);
+  const hits=STU.filter(p=>{const n=norm(p.name),nn=n.replace(/ /g,"");return w.every(x=>n.includes(x))||nn.includes(t.replace(/ /g,""))});
+  if(!hits.length){found=null;return say("No member found with this name. Check the spelling and try again.")}
+  if(hits.length>5){found=null;return say("Too many matches. Please type your full name.")}
+  found={people:hits};render();
  }
  go.onclick=find;q.onkeydown=e=>{if(e.key==="Enter")find()};
 })();
@@ -371,12 +372,8 @@ show(location.hash.slice(1)||"home");
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getFirestore,doc,getDoc,getDocs,collection,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const db=getFirestore(initializeApp({apiKey:"AIzaSyAYF8FjmkOGjsmsBYKF51sVqTLYsJYzcSo",authDomain:"aero-club-epc.firebaseapp.com",projectId:"aero-club-epc",appId:"1:625626535104:web:69b6203f8713d8b29a8925"}));
-const SALT="aero-club-epc:v1";
-const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
-async function hashPhone(s){const d=String(s).replace(/[Oo]/g,"0").replace(/\D/g,"");if(d.length<9)return null;return hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(SALT+":"+d.slice(-9))))}
 window.AERO={
- async find(phone){const h=await hashPhone(phone);if(!h)return{bad:1};const s=await getDoc(doc(db,"members",h));return{h,people:s.exists()?(s.data().people||[]):[]}},
- async mark(h,p,session){await setDoc(doc(db,"attendance",session+"_"+p.sid),{h,sid:p.sid,name:p.name,session,ts:serverTimestamp()})}
+ async mark(h,p,session){await setDoc(doc(db,"attendance",session+"_"+p.sid),{sid:p.sid,name:p.name,session,ts:serverTimestamp()})}
 };
 try{const q=await getDocs(collection(db,"posts"));window.addPosts(q.docs.map(d=>({id:d.id,...d.data()})))}catch(e){console.warn("posts",e)}
 try{const s=await getDoc(doc(db,"config","live"));if(s.exists())window.setLive(s.data())}catch(e){console.warn("live",e)}
