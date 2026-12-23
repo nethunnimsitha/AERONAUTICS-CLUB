@@ -248,13 +248,22 @@ const DAYS=[
 {k:"day2",n:"Day 2",d:"Tue 8 Dec",sid:"d8",l:["Trigonometry Basics","Plane Parts","4 Forces"],
  rec:["https://drive.google.com/file/d/19Jr8Olkw_DaSvuJ6aheI6-SmEpXfvEUB/view?usp=drive_link","https://drive.google.com/file/d/1gR_38x0-W2d-502RrpaNewOTItpBR0nU/view?usp=drive_link","https://drive.google.com/file/d/10QPR4SnMC-EmDLEo9tU8GfJccUhJ0HZi/view?usp=drive_link"],
  si:[],
- en:[["✈️","Basics of Aero Modelling","PDF · English slides","day2-basics-of-aeromodelling.pdf"]],ix:[]}];
+ en:[["✈️","Basics of Aero Modelling","PDF · English slides","day2-basics-of-aeromodelling.pdf"]],ix:[]},
+{k:"day4",n:"Day 4",d:"Tue 15 Dec",sid:"d15",l:["Newton’s 1st Law Recap","Helicopter"],recOnly:1,
+ rec:["https://drive.google.com/file/d/1F7i6Fg0UzqkySFrbRFq7bIjQgPSrPkzj/view?usp=drive_link"],
+ si:[],en:[],ix:[]},
+{k:"day5",n:"Day 5",d:"Fri 18 Dec",sid:"d18",l:["Weekly Recap"],recOnly:1,
+ rec:["https://drive.google.com/file/d/14wy8D6DH2HbmfpGbmDeF518K-ww7hdsw/view?usp=drive_link","https://drive.google.com/file/d/1kxMZE2wIKk19vNJmRnWnll_5k_SgHgtx/view?usp=drive_link","https://drive.google.com/file/d/16COPLothCMLE5_8JKrwAMS_7B2kDjPPF/view?usp=drive_link","https://drive.google.com/file/d/13X_Viyk2iYhS4sIiAPt-3gVittd4_h6Z/view?usp=drive_link","https://drive.google.com/file/d/1v2jD90sWA97aQeeOVUMLMRhyPR3EqGMJ/view?usp=drive_link","https://drive.google.com/file/d/1naBXKGsfJVvZ03Q27DtddietwNlUpVTD/view?usp=drive_link"],
+ si:[],en:[],ix:[]},
+{k:"day6",n:"Day 6",d:"Tue 22 Dec",sid:"d22",l:["Newton’s 2nd Law (F = ma)"],recOnly:1,
+ rec:["https://drive.google.com/file/d/12WU-YNCBaZnCF5qT0YnZ37jvaV0cmlHT/view?usp=drive_link"],
+ si:[],en:[],ix:[]}];
 const REC={};DAYS.forEach(d=>REC[d.sid]=d.rec);
 const card=(c)=>`<a class="card" target="_blank" rel="noopener" href="${c[3]}"><span class="ico">${c[0]}</span><b>${c[1]}</b><small>${c[2]}</small></a>`;
 const mk=(id,html)=>{const s=document.createElement("section");s.id=id;s.innerHTML=html;document.querySelector("main").append(s)};
 const back=(t,l)=>`<a class="btn o" href="#" data-go="${t}" style="margin:0 0 14px">← ${l}</a>`;
-document.getElementById("recdays").innerHTML=DAYS.map(d=>`<a class="card" href="#" data-go="rec-${d.k}"><span class="ico">🎬</span><b>${d.n} · ${d.d}</b><small>${d.rec.length} recordings</small></a>`).join("");
-document.getElementById("matdays").innerHTML=DAYS.map(d=>`<a class="card" href="#" data-go="mat-${d.k}"><span class="ico">📚</span><b>${d.n} · ${d.d}</b><small>${d.l.join(" · ")}</small></a>`).join("");
+document.getElementById("recdays").innerHTML=DAYS.map(d=>`<a class="card" href="#" data-go="rec-${d.k}"><span class="ico">🎬</span><b>${d.n} · ${d.d}</b><small>${d.rec.length} recording${d.rec.length>1?"s":""}</small></a>`).join("");
+document.getElementById("matdays").innerHTML=DAYS.filter(d=>!d.recOnly).map(d=>`<a class="card" href="#" data-go="mat-${d.k}"><span class="ico">📚</span><b>${d.n} · ${d.d}</b><small>${d.l.join(" · ")}</small></a>`).join("");
 DAYS.forEach(d=>{
  mk("rec-"+d.k,back("recordings","All recordings")+`<h2>${d.n} Recordings</h2><p class="note" style="margin:0">${d.d} · ${d.l.join(", ")}</p><div class="grid">`+d.rec.map((r,i)=>`<a class="card" target="_blank" rel="noopener" href="${r}"><span class="ico">▶️</span><b>Recording ${i+1}</b><small>Tap to watch</small></a>`).join("")+`</div>`);
  const box=(t,s,a)=>`<div class="lbox"><h3>${t}</h3><small style="color:var(--mu)">${s}</small><div class="grid">${a.length?a.map(card).join(""):'<p class="note" style="margin:8px 0 0">Coming soon.</p>'}</div></div>`;
